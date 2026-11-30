@@ -21,7 +21,7 @@ npm run build
 npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS origin when overriding the production domain. The default is `https://www.jafipainters.com.au`.
+The canonical origin used for metadata, sitemap, and robots is `https://www.jafipainters.com.au`.
 
 ## Main pages
 
