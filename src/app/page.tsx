@@ -37,7 +37,7 @@ export default function HomePage() {
             src={BUSINESS_INFO.heroImage}
             alt={BUSINESS_INFO.heroAlt}
             fill
-            loading="eager"
+            preload
             fetchPriority="high"
             sizes="100vw"
             className="absolute inset-0 w-full h-full object-cover object-top"
