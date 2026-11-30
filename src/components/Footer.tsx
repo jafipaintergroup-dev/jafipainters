@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-medium mb-3">Services</p>
+            <p className="text-xs font-medium mb-3 text-white">Services</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -87,7 +87,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-xs font-medium mb-3">Company</p>
+            <p className="text-xs font-medium mb-3 text-white">Company</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -125,7 +125,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-medium mb-3">Contact</p>
+            <p className="text-xs font-medium mb-3 text-white">Contact</p>
             <ul className="space-y-2 text-sm">
               {BUSINESS_INFO.phones.map((phone) => (
                 <li key={phone.display}>
