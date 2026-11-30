@@ -1,0 +1,14 @@
+# Jafi Painters Group PTY LTD
+
+Interior and exterior painting for domestic and commercial properties. Contact the business directly for service and quote information.
+
+The projects page contains illustrative sample content and AI-generated images. Its locations, timelines, and specifications are not verified client work.
+
+## Public pages
+
+- [Home](/)
+- [Services](/services)
+- [Projects](/projects)
+- [About](/about)
+- [FAQs](/faqs)
+- [Contact](/contact)

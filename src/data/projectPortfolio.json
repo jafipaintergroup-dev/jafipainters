@@ -1,0 +1,77 @@
+{
+  "portfolioNote": "Illustrative sample portfolio content for a Melbourne painting-services website. Replace with verified project details before presenting these as completed client jobs.",
+  "projects": [
+    {
+      "id": "project-01",
+      "category": "Interior",
+      "duration": "4 Days",
+      "location": "Richmond, Melbourne, VIC",
+      "title": "Full Living & Dining Repaint",
+      "description": "Complete interior repaint transforming aged and scuffed walls into crisp, bright living spaces with a clean modern finish.",
+      "surfacesCompleted": "Plaster walls, ceilings, window frames and skirting boards",
+      "coatingSystem": "2 coats of low-sheen interior white paint with satin trim enamel",
+      "turnaround": "4 Days",
+      "imagePrompt": "Create a photorealistic premium architectural photography image of a recently repainted living and dining room in a contemporary Australian family home in Richmond, Melbourne. Show crisp warm-white plaster walls, a freshly painted white ceiling, clean white window frames and skirting boards, natural timber flooring, a comfortable neutral-grey sofa, a simple timber coffee table and a large sliding glass door opening to a leafy garden. Bright natural daylight, realistic lived-in but tidy styling, high-end real-estate photography, believable Australian residential architecture, natural colours, sharp professional photography. Wide landscape composition, 16:9 aspect ratio. The freshly painted surfaces should be clearly visible. No people, no text, no logos, no watermark, no before-and-after split."
+    },
+    {
+      "id": "project-02",
+      "category": "Exterior",
+      "duration": "6 Days",
+      "location": "Essendon, Melbourne, VIC",
+      "title": "Suburban Weatherboard & Veranda Exterior",
+      "description": "Exterior restoration featuring pressure washing, timber preparation and durable weather-resistant coatings for a refreshed street appeal.",
+      "surfacesCompleted": "Weatherboards, veranda posts, fascia, eaves and window trims",
+      "coatingSystem": "Exterior timber primer followed by 2 coats of weatherproof exterior paint",
+      "turnaround": "6 Days",
+      "imagePrompt": "Create a photorealistic professional exterior architecture photograph of a charming single-storey Australian weatherboard home in Essendon, Melbourne. The house has freshly painted soft light-grey weatherboards, crisp white veranda posts and railings, white window trims, a neat dark-grey metal roof, a small front veranda, established leafy garden beds and a simple concrete front path. Show the entire front facade from a slightly angled street-level viewpoint, with realistic Melbourne suburban streetscape details and mature trees. Clear soft daylight, premium real-estate photography, natural realistic colours, clean but believable landscaping. Wide landscape composition, 16:9 aspect ratio. Make the fresh exterior paint finish easy to see. No people, no text, no signage, no logos, no watermark, no before-and-after split."
+    },
+    {
+      "id": "project-03",
+      "category": "Interior",
+      "duration": "3 Days",
+      "location": "Brunswick, Melbourne, VIC",
+      "title": "Modern Bedroom & Hallway Refresh",
+      "description": "A complete bedroom and hallway repaint using soft neutral tones to create a brighter, calmer and more inviting home interior.",
+      "surfacesCompleted": "Bedroom walls, ceilings, hallway walls, doors and skirting boards",
+      "coatingSystem": "2 coats of washable low-sheen paint with satin trim enamel",
+      "turnaround": "3 Days",
+      "imagePrompt": "Create a photorealistic interior design photograph of a calm, recently repainted bedroom in a renovated Melbourne home in Brunswick. Show soft warm-neutral beige walls, a freshly painted crisp-white ceiling, clean white skirting boards and door trim, a simple upholstered bed with white linen, light timber bedside tables, understated decor and natural daylight entering through a window. Include a subtle view toward a freshly painted hallway through an open doorway so the bedroom and hallway refresh are both suggested. Contemporary Australian home character, warm inviting atmosphere, uncluttered styling, professional architectural photography, realistic paint texture and accurate proportions. Wide landscape composition, 16:9 aspect ratio. No people, no text, no logos, no watermark, no before-and-after split."
+    },
+    {
+      "id": "project-04",
+      "category": "Exterior",
+      "duration": "5 Days",
+      "location": "Glen Waverley, Melbourne, VIC",
+      "title": "Rendered Home Exterior Repaint",
+      "description": "Full exterior repaint with careful surface preparation and premium exterior coatings to improve appearance and long-term weather protection.",
+      "surfacesCompleted": "Rendered walls, garage door, fascia, eaves and exterior trims",
+      "coatingSystem": "Masonry sealer followed by 2 coats of premium exterior acrylic paint",
+      "turnaround": "5 Days",
+      "imagePrompt": "Create a photorealistic high-end real-estate exterior photograph of a single-storey rendered brick suburban home in Glen Waverley, Melbourne. Show a freshly repainted smooth rendered facade in a clean warm off-white tone, a charcoal-grey tiled or metal roof, a neat garage door, crisp matching fascia and eaves, carefully finished window trims, a landscaped front garden and a tidy driveway. The home should look like a believable established Australian suburban property, not a luxury mansion. Capture the full front elevation at a slightly angled street-level view in soft sunny daylight. Professional architectural photography, realistic materials, natural colours, clear detail on the freshly painted render. Wide landscape composition, 16:9 aspect ratio. No people, no text, no logos, no watermark, no before-and-after split."
+    },
+    {
+      "id": "project-05",
+      "category": "Interior",
+      "duration": "3 Days",
+      "location": "South Yarra, Melbourne, VIC",
+      "title": "Kitchen & Interior Trim Repainting",
+      "description": "Detailed kitchen and interior trim repaint delivering a clean, consistent finish across walls, ceilings, doors and timber details.",
+      "surfacesCompleted": "Kitchen walls, ceilings, door frames, doors and timber trims",
+      "coatingSystem": "2 coats of interior low-sheen paint with water-based satin enamel for trim",
+      "turnaround": "3 Days",
+      "imagePrompt": "Create a photorealistic professional interior architecture photograph of a bright renovated kitchen in a Melbourne home in South Yarra. Show freshly repainted warm-white walls and ceiling, clean white door frames and skirting boards, refined timber details, simple contemporary cabinetry, pale stone benchtops, understated brushed-metal fixtures and natural daylight. Frame the scene to clearly show the painted wall surfaces, ceiling and interior trim around a doorway or window, while keeping the kitchen as the main subject. Elegant but realistic Australian residential styling, uncluttered surfaces, natural materials, premium real-estate photography, accurate proportions and believable finishes. Wide landscape composition, 16:9 aspect ratio. No people, no text, no logos, no watermark, no before-and-after split."
+    },
+    {
+      "id": "project-06",
+      "category": "Exterior",
+      "duration": "8 Days",
+      "location": "Doncaster, Melbourne, VIC",
+      "title": "Complete Double-Storey Exterior Transformation",
+      "description": "A complete exterior painting transformation covering the facade, eaves, fascia and exterior trims with a durable contemporary finish.",
+      "surfacesCompleted": "Exterior walls, eaves, fascia, gutters and window trims",
+      "coatingSystem": "Surface primer followed by 2 coats of premium exterior acrylic paint and trim enamel",
+      "turnaround": "8 Days",
+      "imagePrompt": "Create a photorealistic premium architectural exterior photograph of a well-maintained double-storey Australian suburban home in Doncaster, Melbourne. Show a complete freshly repainted exterior in a sophisticated light warm-grey and off-white palette, with clean white window trims, freshly finished eaves and fascia, neat gutters, a modern garage, a tidy driveway and restrained landscaped garden beds. The house should feel like a realistic Melbourne family home with contemporary suburban architecture, not an oversized luxury estate. Capture the full front facade from a slightly angled street-level viewpoint in bright natural daylight. Professional real-estate photography, realistic building materials, crisp paint finish and natural colours. Wide landscape composition, 16:9 aspect ratio. No people, no text, no logos, no watermark, no before-and-after split."
+    }
+  ]
+}
