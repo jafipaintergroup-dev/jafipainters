@@ -2,10 +2,10 @@ import type {Metadata} from 'next';
 
 export const SITE_NAME = 'Jafi Painters Group PTY LTD';
 export const SITE_DESCRIPTION =
-  'Interior and exterior painting for domestic and commercial properties. Explore services and illustrative project examples, or request a free quote.';
+  'Interior and exterior painting, commercial painting, epoxy flooring, epoxy flake floors, and renovation painting. Request a free quote.';
 export const SITE_URL = new URL(
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    'https://jafi-painters-group-pty-ltd.vercel.app'
+    'https://www.jafipainters.com.au'
 );
 export const SOCIAL_IMAGE_PATH = '/images/hero/interior-painter.jpg';
 

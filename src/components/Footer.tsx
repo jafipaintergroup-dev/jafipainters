@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-medium opacity-60 mb-3">Services</p>
+            <p className="text-xs font-medium mb-3">Services</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -59,11 +59,35 @@ export default function Footer() {
                   Commercial & Strata
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/services/epoxy-flooring"
+                  className="hover:text-white hover:underline underline-offset-4"
+                >
+                  Epoxy Flooring
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/epoxy-flake-flooring"
+                  className="hover:text-white hover:underline underline-offset-4"
+                >
+                  Epoxy Flake Flooring
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/renovation-painting"
+                  className="hover:text-white hover:underline underline-offset-4"
+                >
+                  Renovation Painting
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-xs font-medium opacity-60 mb-3">Company</p>
+            <p className="text-xs font-medium mb-3">Company</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -101,7 +125,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-medium opacity-60 mb-3">Contact</p>
+            <p className="text-xs font-medium mb-3">Contact</p>
             <ul className="space-y-2 text-sm">
               {BUSINESS_INFO.phones.map((phone) => (
                 <li key={phone.display}>
@@ -135,7 +159,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs opacity-65">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <p>
             © {new Date().getFullYear()} {BUSINESS_INFO.legalName}
           </p>

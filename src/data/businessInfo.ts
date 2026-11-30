@@ -211,9 +211,6 @@ export const PROJECTS: ProjectItem[] = projectPortfolio.projects.map(
   }
 );
 
-export const PROJECT_PORTFOLIO_NOTE =
-  'Illustrative sample portfolio content with AI-generated images. Locations, durations, and specifications are examples, not verified client work.';
-
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',

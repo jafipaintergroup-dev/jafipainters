@@ -40,15 +40,15 @@ function ServicesPageContent() {
       <section className="bg-[#1B3B6F] text-white py-12 lg:py-16 border-b border-white/10">
         <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
           <p className="text-xs font-semibold text-[#E69F00] mb-2">
-            Services · Interior &amp; Exterior
+            Painting · Flooring · Renovation
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white text-balance max-w-2xl">
-            Domestic &amp; Commercial Painting Services
+            Painting, Epoxy Flooring &amp; Renovation Services
           </h1>
           <p className="mt-4 text-base text-[#D4DFEF] max-w-2xl leading-relaxed">
-            Select any service below to inspect included surface preparation,
-            coating systems, and recommended finishes before booking your free
-            on-site quote.
+            Explore domestic and commercial painting, epoxy flooring, and
+            renovation painting. Select a service to review the scope and
+            request a free on-site quote.
           </p>
         </div>
       </section>
@@ -150,6 +150,46 @@ function ServicesPageContent() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white text-[#141820] py-14 lg:py-18">
+        <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
+          <p className="text-xs font-semibold text-[#1B3B6F] mb-2">
+            Flooring &amp; Renovation Painting
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
+            More services for your property
+          </h2>
+          <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-x-8">
+            <li className="border-t border-[#141820]/15">
+              <Link
+                href="/services/epoxy-flooring"
+                className="flex items-center justify-between gap-4 py-4 font-semibold hover:text-[#1B3B6F]"
+              >
+                <span>Epoxy Flooring</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </li>
+            <li className="border-t border-[#141820]/15">
+              <Link
+                href="/services/epoxy-flake-flooring"
+                className="flex items-center justify-between gap-4 py-4 font-semibold hover:text-[#1B3B6F]"
+              >
+                <span>Epoxy Flake Flooring</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </li>
+            <li className="border-t border-[#141820]/15">
+              <Link
+                href="/services/renovation-painting"
+                className="flex items-center justify-between gap-4 py-4 font-semibold hover:text-[#1B3B6F]"
+              >
+                <span>Renovation Painting</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 
