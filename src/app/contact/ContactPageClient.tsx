@@ -261,19 +261,11 @@ function ContactPageContent({
                   />
                   <div>
                     <p className="font-display text-lg font-semibold text-[#141820]">
-                      Quote request sent successfully
+                      Quote request sent
                     </p>
                     <p className="text-sm text-[#141820]/75 mt-1">
-                      Thank you, {name}. Your request has been submitted. Jafi
-                      Painters Group can follow up at {contact}. You can also
-                      call{' '}
-                      <a
-                        href={BUSINESS_INFO.phones[0].href}
-                        className="font-mono font-medium underline underline-offset-4"
-                      >
-                        {BUSINESS_INFO.phones[0].display}
-                      </a>
-                      .
+                      Thank you, {name}. Jafi Painters Group will follow up at{' '}
+                      {contact}.
                     </p>
                   </div>
                 </div>
@@ -301,15 +293,14 @@ function ContactPageContent({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={buildWhatsappHref()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-[#E69F00] text-[#141820] rounded-lg hover:bg-[#CF8F00] transition-colors whitespace-nowrap"
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-[#1B3B6F] text-white rounded-lg cursor-default"
                   >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    <span>Send via WhatsApp</span>
-                  </a>
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    <span>Sent</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -318,7 +309,7 @@ function ContactPageContent({
                     }}
                     className="px-4 py-3 text-sm font-medium text-[#141820] border border-[#141820]/15 rounded-lg hover:border-[#1B3B6F] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    Edit Details
+                    Back
                   </button>
                 </div>
               </div>
