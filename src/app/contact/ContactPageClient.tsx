@@ -45,6 +45,8 @@ function ContactPageContent({
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionFailed, setSubmissionFailed] = useState(false);
 
   useEffect(() => {
     if (
@@ -66,8 +68,10 @@ function ContactPageContent({
     }
   }, [initialScope, initialSector, initialNote]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmissionFailed(false);
     const nextErrors: FormErrors = {};
 
     if (!name.trim()) {
@@ -84,7 +88,43 @@ function ContactPageContent({
     }
 
     setErrors({});
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    const formData = new FormData();
+    formData.append('name', name.trim());
+    formData.append('contact', contact.trim());
+    formData.append('suburb', suburb.trim() || 'Not specified');
+    formData.append('property_type', sector);
+    formData.append('painting_scope', scope);
+    formData.append(
+      'project_notes',
+      notes.trim() || 'No additional notes provided.'
+    );
+    formData.append('_subject', `Free Quote Request — ${sector} ${scope}`);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim())) {
+      formData.append('_replyto', contact.trim());
+    }
+
+    try {
+      const response = await fetch('https://formspree.io/f/mjywqzev', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        setSubmissionFailed(true);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmissionFailed(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const buildMailtoHref = () => {
@@ -213,7 +253,7 @@ function ContactPageContent({
             </div>
 
             {submitted ? (
-              <div className="py-4 space-y-5">
+              <div className="py-4 space-y-5" role="status" aria-live="polite">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
                     className="w-6 h-6 text-[#1B3B6F] shrink-0 mt-0.5"
@@ -221,14 +261,12 @@ function ContactPageContent({
                   />
                   <div>
                     <p className="font-display text-lg font-semibold text-[#141820]">
-                      Quote request prepared for {name}
+                      Quote request sent successfully
                     </p>
                     <p className="text-sm text-[#141820]/75 mt-1">
-                      Send this summary straight to{' '}
-                      <span className="font-medium text-[#141820]">
-                        {BUSINESS_INFO.email}
-                      </span>{' '}
-                      or call{' '}
+                      Thank you, {name}. Your request has been submitted. Jafi
+                      Painters Group can follow up at {contact}. You can also
+                      call{' '}
                       <a
                         href={BUSINESS_INFO.phones[0].href}
                         className="font-mono font-medium underline underline-offset-4"
@@ -272,16 +310,12 @@ function ContactPageContent({
                     <WhatsAppIcon className="w-4 h-4" />
                     <span>Send via WhatsApp</span>
                   </a>
-                  <a
-                    href={buildMailtoHref()}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-[#1B3B6F] text-white rounded-lg hover:bg-[#152E58] transition-colors whitespace-nowrap"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Send via Email App</span>
-                  </a>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setSubmissionFailed(false);
+                    }}
                     className="px-4 py-3 text-sm font-medium text-[#141820] border border-[#141820]/15 rounded-lg hover:border-[#1B3B6F] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Edit Details
@@ -289,7 +323,43 @@ function ContactPageContent({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                aria-busy={isSubmitting}
+                className="space-y-5"
+              >
+                {submissionFailed && (
+                  <p
+                    role="alert"
+                    className="flex items-start gap-2 rounded-lg border border-[#C92A22]/25 bg-[#C92A22]/5 p-3 text-sm text-[#9F211B]"
+                  >
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      This form is unavailable right now. Please contact us
+                      directly by{' '}
+                      <a
+                        href={buildMailtoHref()}
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        email
+                      </a>{' '}
+                      or{' '}
+                      <a
+                        href={buildWhatsappHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        WhatsApp
+                      </a>
+                      .
+                    </span>
+                  </p>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -301,6 +371,7 @@ function ContactPageContent({
                     </label>
                     <input
                       id="quote-name"
+                      name="name"
                       type="text"
                       value={name}
                       onChange={(e) => {
@@ -334,6 +405,7 @@ function ContactPageContent({
                     </label>
                     <input
                       id="quote-contact"
+                      name="contact"
                       type="text"
                       value={contact}
                       onChange={(e) => {
@@ -423,6 +495,7 @@ function ContactPageContent({
                   </label>
                   <input
                     id="quote-suburb"
+                    name="suburb"
                     type="text"
                     value={suburb}
                     onChange={(e) => setSuburb(e.target.value)}
@@ -443,6 +516,7 @@ function ContactPageContent({
                   </label>
                   <textarea
                     id="quote-notes"
+                    name="project_notes"
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
@@ -457,9 +531,12 @@ function ContactPageContent({
                   </p>
                   <button
                     type="submit"
-                    className="px-6 py-3.5 text-sm font-semibold bg-[#E69F00] text-[#141820] rounded-lg hover:bg-[#CF8F00] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="px-6 py-3.5 text-sm font-semibold bg-[#E69F00] text-[#141820] rounded-lg hover:bg-[#CF8F00] disabled:cursor-wait disabled:opacity-65 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Prepare Free Quote
+                    {isSubmitting
+                      ? 'Sending Request…'
+                      : 'Send Free Quote Request'}
                   </button>
                 </div>
               </form>
