@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import {SITE_NAME, SITE_URL} from '../lib/site';
@@ -10,6 +11,10 @@ export interface ServiceLandingPageProps {
   introduction: string;
   details: string[];
   serviceType: string;
+  hero?: {
+    src: string;
+    alt: string;
+  };
 }
 
 export default function ServiceLandingPage({
@@ -19,6 +24,7 @@ export default function ServiceLandingPage({
   introduction,
   details,
   serviceType,
+  hero,
 }: ServiceLandingPageProps) {
   const serviceUrl = new URL(path, SITE_URL).href;
   const structuredData = {
@@ -47,8 +53,34 @@ export default function ServiceLandingPage({
       />
 
       <main className="flex-1">
-        <section className="bg-[#1B3B6F] text-white py-12 lg:py-16 border-b border-white/10">
-          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
+        <section
+          className={`bg-[#1B3B6F] text-white py-12 lg:py-16 border-b border-white/10 ${
+            hero
+              ? 'relative isolate flex min-h-[360px] items-center overflow-hidden lg:min-h-[420px]'
+              : ''
+          }`}
+        >
+          {hero && (
+            <>
+              <Image
+                src={hero.src}
+                alt={hero.alt}
+                fill
+                sizes="100vw"
+                preload
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-[#141820]/90 via-[#141820]/75 to-[#141820]/60"
+              />
+            </>
+          )}
+          <div
+            className={`max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5 w-full ${
+              hero ? 'relative z-10' : ''
+            }`}
+          >
             <nav aria-label="Breadcrumb" className="text-sm text-[#D4DFEF] mb-5">
               <Link href="/" className="hover:text-white hover:underline">
                 Home

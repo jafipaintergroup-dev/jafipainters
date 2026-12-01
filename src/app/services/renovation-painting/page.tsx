@@ -21,6 +21,10 @@ export default function RenovationPaintingPage() {
       serviceType="Renovation painting"
       description={description}
       introduction="Refresh interior or exterior paintwork as part of your renovation. Request a site visit to discuss surfaces, preparation and timing."
+      hero={{
+        src: '/images/services/renovation-painting-hero.jpg',
+        alt: 'Painters preparing walls and applying fresh paint in a bright residential renovation',
+      }}
       details={[
         'Plan repainting work around the renovation scope and site access.',
         'Discuss patching, sanding, priming and other preparation for the agreed surfaces.',

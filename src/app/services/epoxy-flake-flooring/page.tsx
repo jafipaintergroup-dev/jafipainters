@@ -21,6 +21,10 @@ export default function EpoxyFlakeFlooringPage() {
       serviceType="Epoxy flake flooring"
       description={description}
       introduction="Compare flake colour and finish options for your floor. We can assess the concrete and discuss a suitable system before preparing a quote."
+      hero={{
+        src: '/images/services/epoxy-flake-flooring-hero.jpg',
+        alt: 'Installers broadcasting decorative flakes into a fresh epoxy floor coating in a garage',
+      }}
       details={[
         'Discuss flake blends and appearance options for the space.',
         'Assess the slab and confirm preparation and coating requirements.',

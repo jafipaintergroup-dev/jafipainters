@@ -21,6 +21,10 @@ export default function EpoxyFlooringPage() {
       serviceType="Epoxy floor coating"
       description={description}
       introduction="Considering an epoxy floor coating? Request an on-site assessment to discuss your concrete floor, intended use and finish options."
+      hero={{
+        src: '/images/services/epoxy-flooring-hero.jpg',
+        alt: 'Applicators spreading a smooth grey epoxy coating across a garage concrete floor',
+      }}
       details={[
         'Review the existing concrete condition and any visible surface damage.',
         'Discuss preparation requirements and suitable coating choices for the space.',

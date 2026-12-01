@@ -50,6 +50,8 @@ export interface ArchitecturalSwatch {
   hex: string;
   trimHex: string;
   accentHex: string;
+  previewImage: string;
+  previewAlt: string;
   surface: string;
   sheen: string;
   coats: string;
@@ -85,6 +87,12 @@ export const BUSINESS_INFO = {
   heroImage: '/images/hero/interior-painter.jpg',
   heroAlt:
     'Jafi painter applying paint to a deep teal interior wall with a spray gun',
+  servicesHeroImage: '/images/services/services-hero-painting-flooring.jpg',
+  servicesHeroAlt:
+    'Painters working on interior walls and a coated floor in a commercial fit-out',
+  aboutHeroImage: '/images/company/about-hero-painting-team.jpg',
+  aboutHeroAlt:
+    'Painting team standing inside a bright interior renovation site',
   exteriorShowcaseImage: '/images/company/heritage-exterior.jpg',
   exteriorShowcaseAlt:
     'Freshly painted Australian Victorian terrace house exterior with crisp limestone render and dark wrought-iron lacework',
@@ -266,11 +274,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#F2F0EA',
     trimHex: '#FFFFFF',
     accentHex: '#D8D4CA',
-    surface: 'Interior Walls & Ceilings',
-    sheen: 'Low-Sheen Acrylic',
-    coats: '2 Coats over Sealer',
+    previewImage: '/images/color-studio/surfmist-white-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Surfmist White walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Soft architectural off-white that keeps Australian interiors bright without glare.',
+      'Soft warm-white walls keep this sunlit living room bright and pair with crisp white trim and natural timber.',
   },
   {
     id: 'limestone-neutral',
@@ -279,11 +290,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#DFD8CC',
     trimHex: '#F7F6F2',
     accentHex: '#BEB4A2',
-    surface: 'Living Rooms & Render',
-    sheen: 'Exterior Low-Sheen',
-    coats: '2 UV-Shield Coats',
+    previewImage: '/images/color-studio/warm-limestone-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Warm Limestone walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Grounded stone tone suited to brick, rendered facades, and open-plan rooms.',
+      'Warm beige walls give this living room a grounded, welcoming feel alongside light trim and timber flooring.',
   },
   {
     id: 'eucalyptus-ash',
@@ -292,11 +306,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#B9C4B8',
     trimHex: '#F5F5F2',
     accentHex: '#8A9889',
-    surface: 'Bedrooms & Weatherboard',
-    sheen: 'Washable Low-Sheen',
-    coats: '1 Primer + 2 Finish Coats',
+    previewImage: '/images/color-studio/eucalyptus-sage-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Eucalyptus Sage walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Muted native sage-grey that pairs cleanly with natural timber and crisp white trim.',
+      'Muted sage-green walls bring a calm natural tone to this living room and pair with timber and crisp white trim.',
   },
   {
     id: 'harbour-slate',
@@ -305,11 +322,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#364A5E',
     trimHex: '#F3F3F0',
     accentHex: '#233240',
-    surface: 'Exterior Facades & Trim',
-    sheen: 'Exterior Satin / Acrylic',
-    coats: '2 High-Build Coats',
+    previewImage: '/images/color-studio/harbour-slate-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Harbour Slate walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Deep coastal blue-slate ideal for modern weatherboards, fascia, and entry doors.',
+      'Deep coastal blue-slate walls create a cool, modern living room balanced by neutral furnishings and warm timber.',
   },
   {
     id: 'studio-ochre',
@@ -318,11 +338,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#E5A812',
     trimHex: '#1A1A18',
     accentHex: '#B88306',
-    surface: 'Commercial & Entry Accents',
-    sheen: 'Satin Enamel',
-    coats: '1 Undercoat + 2 Enamel Coats',
+    previewImage: '/images/color-studio/signal-ochre-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Signal Ochre walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Warm architectural gold accent for commercial shopfronts, doors, and joinery.',
+      'Golden ochre walls bring warmth to this living room, balanced by neutral furnishings, light trim, and timber.',
   },
   {
     id: 'heritage-crimson',
@@ -331,11 +354,14 @@ export const ARCHITECTURAL_SWATCHES: ArchitecturalSwatch[] = [
     hex: '#B52A24',
     trimHex: '#F5F3EE',
     accentHex: '#891D18',
-    surface: 'Feature Doors & Trim',
-    sheen: 'Semi-Gloss Enamel',
-    coats: '1 Primer + 2 Enamel Coats',
+    previewImage: '/images/color-studio/heritage-crimson-living-room.jpg',
+    previewAlt:
+      'Sunlit living room with Heritage Crimson walls, neutral furnishings, and timber flooring.',
+    surface: 'Living Room Walls',
+    sheen: 'Washable Low-Sheen Acrylic',
+    coats: 'Primer as required + 2 finish coats',
     notes:
-      'Classic bold crimson for heritage front doors, commercial accents, and timber trim.',
+      'Rich crimson walls give this living room a bold heritage-inspired look alongside light trim and timber flooring.',
   },
 ];
 

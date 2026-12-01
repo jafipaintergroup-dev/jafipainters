@@ -16,8 +16,20 @@ export default function AboutPage() {
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#1B3B6F] text-white py-12 lg:py-16 border-b border-white/10">
-          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
+        <section className="relative isolate flex min-h-[360px] items-center overflow-hidden bg-[#1B3B6F] text-white py-12 lg:min-h-[420px] lg:py-16 border-b border-white/10">
+          <Image
+            src={BUSINESS_INFO.aboutHeroImage}
+            alt={BUSINESS_INFO.aboutHeroAlt}
+            fill
+            sizes="100vw"
+            preload
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#141820]/90 via-[#141820]/75 to-[#141820]/60"
+          />
+          <div className="relative z-10 max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5 w-full">
             <p className="text-xs font-semibold text-[#E69F00] mb-2">
               Our Company · {BUSINESS_INFO.country}
             </p>

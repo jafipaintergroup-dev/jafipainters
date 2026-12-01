@@ -9,8 +9,27 @@ import Footer from '../../components/Footer';
 import {
   ARCHITECTURAL_SWATCHES,
   ArchitecturalSwatch,
+  BUSINESS_INFO,
   SERVICES,
 } from '../../data/businessInfo';
+
+function getContrastingTextColor(hexColor: string) {
+  const red = parseInt(hexColor.slice(1, 3), 16) / 255;
+  const green = parseInt(hexColor.slice(3, 5), 16) / 255;
+  const blue = parseInt(hexColor.slice(5, 7), 16) / 255;
+  const linearize = (channel: number) =>
+    channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  const luminance =
+    0.2126 * linearize(red) +
+    0.7152 * linearize(green) +
+    0.0722 * linearize(blue);
+
+  return (luminance + 0.05) / 0.05 > 1.05 / (luminance + 0.05)
+    ? '#141820'
+    : '#FFFFFF';
+}
 
 function ServicesPageContent({initialTab}: {initialTab?: string}) {
   const tabParam = initialTab;
@@ -39,8 +58,20 @@ function ServicesPageContent({initialTab}: {initialTab?: string}) {
 
   return (
     <main className="flex-1">
-      <section className="bg-[#1B3B6F] text-white py-12 lg:py-16 border-b border-white/10">
-        <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
+      <section className="relative isolate flex min-h-[360px] items-center overflow-hidden bg-[#1B3B6F] text-white py-12 lg:min-h-[420px] lg:py-16 border-b border-white/10">
+        <Image
+          src={BUSINESS_INFO.servicesHeroImage}
+          alt={BUSINESS_INFO.servicesHeroAlt}
+          fill
+          sizes="100vw"
+          preload
+          className="object-cover object-[85%_center] md:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#141820]/90 via-[#141820]/75 to-[#141820]/60"
+        />
+        <div className="relative z-10 max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5 w-full">
           <p className="text-xs font-semibold text-[#E69F00] mb-2">
             Painting · Flooring · Renovation
           </p>
@@ -94,7 +125,7 @@ function ServicesPageContent({initialTab}: {initialTab?: string}) {
               />
             </div>
 
-            <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-6 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-xs font-semibold text-[#1B3B6F]">
                   {activeService.sectorLabel} · {activeService.meta}
@@ -207,83 +238,87 @@ function ServicesPageContent({initialTab}: {initialTab?: string}) {
               </h2>
             </div>
             <p className="text-sm text-[#B8C2D1] max-w-sm">
-              Click any swatch to preview how it pairs with ceilings, doors,
-              and trim. We match all major Australian paint brands.
+              Choose a colour swatch to see the room transform. This
+              illustrative preview may look different under your lighting and
+              on your surfaces.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-6 bg-[#0D1016] border border-white/15 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-6 bg-[#0D1016] border border-white/15 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
               <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-3.5">
                 <div>
-                  <p className="text-xs text-[#B8C2D1]">Selected Tone</p>
+                  <p className="text-xs text-[#B8C2D1]">Selected Colour</p>
                   <p className="font-display text-lg font-semibold text-white">
                     {selectedSwatch.name}
                   </p>
                 </div>
-                <span className="font-mono text-xs tabular-nums text-[#E69F00]">
-                  {selectedSwatch.code} · {selectedSwatch.hex}
-                </span>
               </div>
 
-              <div className="w-full aspect-[16/10] rounded-lg overflow-hidden border border-white/15 bg-black/25">
-                <svg
-                  viewBox="0 0 640 400"
-                  role="img"
-                  aria-label={`Room preview in ${selectedSwatch.name}`}
-                  className="w-full h-full block"
-                >
-                  <rect x="0" y="0" width="640" height="58" fill={selectedSwatch.trimHex} />
-                  <rect
-                    x="0"
-                    y="58"
-                    width="440"
-                    height="276"
-                    fill={selectedSwatch.hex}
-                    style={{transition: 'fill 180ms cubic-bezier(0.16, 1, 0.3, 1)'}}
-                  />
-                  <polygon
-                    points="440,58 640,36 640,350 440,334"
-                    fill={selectedSwatch.accentHex}
-                    style={{transition: 'fill 180ms cubic-bezier(0.16, 1, 0.3, 1)'}}
-                  />
-                  <rect x="76" y="106" width="144" height="168" fill="#DCE4EC" stroke={selectedSwatch.trimHex} strokeWidth="10" />
-                  <line x1="148" y1="106" x2="148" y2="274" stroke={selectedSwatch.trimHex} strokeWidth="5" />
-                  <rect x="284" y="114" width="102" height="220" fill={selectedSwatch.trimHex} />
-                  <rect
-                    x="295"
-                    y="125"
-                    width="80"
-                    height="209"
-                    fill={selectedSwatch.id === 'studio-ochre' ? '#1E1E1C' : selectedSwatch.accentHex}
-                  />
-                  <rect x="0" y="316" width="440" height="18" fill={selectedSwatch.trimHex} />
-                  <rect x="0" y="334" width="440" height="66" fill="#C9B9A3" />
-                  <polygon points="440,334 640,350 640,400 440,400" fill="#B5A48D" />
-                </svg>
+              <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden border border-white/15 bg-black/25">
+                <Image
+                  src={selectedSwatch.previewImage}
+                  alt={selectedSwatch.previewAlt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="text-sm text-[#DCE2EC]">
-                  <p className="font-semibold text-white">
-                    {selectedSwatch.sheen} · {selectedSwatch.coats}
-                  </p>
-                  <p className="text-xs text-[#B8C2D1] mt-0.5">
-                    {selectedSwatch.notes}
-                  </p>
-                </div>
+              <div
+                role="group"
+                aria-label="Choose a colour"
+                className="grid grid-cols-3 gap-1.5 lg:hidden"
+              >
+                {ARCHITECTURAL_SWATCHES.map((swatch) => {
+                  const active = swatch.id === selectedSwatch.id;
+                  return (
+                    <button
+                      key={swatch.id}
+                      type="button"
+                      onClick={() => setSelectedSwatch(swatch)}
+                      aria-label={`Use ${swatch.name}`}
+                      aria-pressed={active}
+                      className={`flex min-h-16 items-center justify-center rounded-sm border-2 px-1.5 py-2 text-center transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? 'border-[#E69F00] ring-1 ring-[#E69F00]/50'
+                          : 'border-white/30 hover:border-white/70'
+                      }`}
+                      style={{
+                        backgroundColor: swatch.hex,
+                        color: getContrastingTextColor(swatch.hex),
+                      }}
+                    >
+                      <span className="flex flex-col items-center gap-0.5 leading-tight">
+                        <span className="text-[9px] font-semibold uppercase tracking-wide">
+                          Use
+                        </span>
+                        <span className="text-[11px] font-bold">
+                          {swatch.name}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex justify-end">
                 <Link
                   href={`/contact?note=${encodeURIComponent(
-                    `Preferred colour: ${selectedSwatch.name} (${selectedSwatch.code}, ${selectedSwatch.sheen})`
+                    `Preferred colour: ${selectedSwatch.name}`
                   )}`}
-                  className="px-4 py-2.5 text-xs font-semibold bg-[#E69F00] text-[#141820] rounded-lg hover:bg-[#CF8F00] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                  className="px-4 py-2.5 text-xs font-semibold bg-[#E69F00] text-[#141820] rounded-md hover:bg-[#CF8F00] transition-colors whitespace-nowrap"
                 >
                   Use Colour in Quote
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 content-start">
+            <div
+              role="group"
+              aria-label="Choose a colour"
+              className="hidden lg:grid lg:col-span-6 grid-cols-2 gap-3.5 content-start"
+            >
               {ARCHITECTURAL_SWATCHES.map((swatch) => {
                 const active = swatch.id === selectedSwatch.id;
                 return (
@@ -291,8 +326,9 @@ function ServicesPageContent({initialTab}: {initialTab?: string}) {
                     key={swatch.id}
                     type="button"
                     onClick={() => setSelectedSwatch(swatch)}
+                    aria-label={swatch.name}
                     aria-pressed={active}
-                    className={`text-left rounded-xl border p-4 transition-colors duration-150 cursor-pointer ${
+                    className={`text-left rounded-md border p-3.5 transition-colors duration-150 cursor-pointer ${
                       active
                         ? 'border-[#E69F00] bg-[#0D1016]'
                         : 'border-white/15 bg-[#1C2330] hover:border-white/35'
@@ -300,25 +336,13 @@ function ServicesPageContent({initialTab}: {initialTab?: string}) {
                   >
                     <div className="flex items-center gap-3.5">
                       <div
-                        className="w-12 h-12 rounded-lg border border-white/20 shrink-0"
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-sm border border-white/20 shrink-0"
                         style={{backgroundColor: swatch.hex}}
                       />
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-display text-sm font-semibold text-white truncate">
-                            {swatch.name}
-                          </span>
-                          <span className="font-mono text-[11px] tabular-nums text-[#B8C2D1]">
-                            {swatch.code}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#B8C2D1] mt-0.5 truncate">
-                          {swatch.surface}
-                        </p>
-                        <p className="text-[11px] text-[#8E9BB0] mt-1">
-                          {swatch.sheen}
-                        </p>
-                      </div>
+                      <span className="font-display text-sm font-semibold text-white">
+                        {swatch.name}
+                      </span>
                     </div>
                   </button>
                 );
