@@ -17,6 +17,24 @@ import {
   SERVICES,
 } from '../data/businessInfo';
 
+function getContrastingTextColor(hexColor: string) {
+  const red = parseInt(hexColor.slice(1, 3), 16) / 255;
+  const green = parseInt(hexColor.slice(3, 5), 16) / 255;
+  const blue = parseInt(hexColor.slice(5, 7), 16) / 255;
+  const linearize = (channel: number) =>
+    channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  const luminance =
+    0.2126 * linearize(red) +
+    0.7152 * linearize(green) +
+    0.0722 * linearize(blue);
+
+  return (luminance + 0.05) / 0.05 > 1.05 / (luminance + 0.05)
+    ? '#141820'
+    : '#FFFFFF';
+}
+
 export default function HomePage() {
   const [selectedSwatch, setSelectedSwatch] = useState<ArchitecturalSwatch>(
     ARCHITECTURAL_SWATCHES[1]
@@ -160,39 +178,51 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Band 3: Architectural Cobalt (#1B3B6F) — Exterior Craft & Interactive Swatch Studio */}
+        {/* Band 3: Architectural Cobalt (#1B3B6F) — Interactive Colour & Finish Studio */}
         <section className="bg-[#1B3B6F] text-white py-16 lg:py-24">
           <div className="max-w-[1480px] mx-auto px-3 sm:px-4 lg:px-5">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6">
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/15 bg-[#142D56]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold text-[#E69F00] mb-2">
+                  Colour &amp; Finish Studio
+                </p>
+                <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-white text-balance">
+                  Test architectural colours before requesting your quote.
+                </h2>
+              </div>
+              <p className="text-sm text-[#D4DFEF] max-w-sm">
+                Choose a colour swatch to see the room transform. This
+                illustrative preview may look different under your lighting
+                and on your surfaces.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <div className="lg:col-span-6 bg-[#0D1016] border border-white/15 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
+                <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-3.5">
+                  <div>
+                    <p className="text-xs text-[#B8C2D1]">Selected Colour</p>
+                    <p className="font-display text-lg font-semibold text-white">
+                      {selectedSwatch.name}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden border border-white/15 bg-black/25">
                   <Image
-                    src={BUSINESS_INFO.exteriorShowcaseImage}
-                    alt={BUSINESS_INFO.exteriorShowcaseAlt}
+                    src={selectedSwatch.previewImage}
+                    alt={selectedSwatch.previewAlt}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="w-full h-full object-cover"
+                    className="object-cover"
                   />
                 </div>
-                <p className="mt-3 text-xs text-[#D4DFEF]">
-                  Exterior render, weatherboard, timber trim &amp; architectural
-                  lacework restoration
-                </p>
-              </div>
 
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold text-[#E69F00] mb-2">
-                  Interactive Colour Pairing
-                </p>
-                <h2 className="font-display text-2xl sm:text-4xl font-semibold text-white text-balance">
-                  Preview heritage &amp; contemporary tones before you commit.
-                </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#D4DFEF]">
-                  Click any colour swatch below to check recommended sheen and
-                  attach it directly to your free quote request.
-                </p>
-
-                <div className="mt-6 grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                <div
+                  role="group"
+                  aria-label="Choose a colour"
+                  className="grid grid-cols-3 gap-1.5 lg:hidden"
+                >
                   {ARCHITECTURAL_SWATCHES.map((swatch) => {
                     const active = swatch.id === selectedSwatch.id;
                     return (
@@ -200,44 +230,76 @@ export default function HomePage() {
                         key={swatch.id}
                         type="button"
                         onClick={() => setSelectedSwatch(swatch)}
-                        aria-label={swatch.name}
+                        aria-label={`Use ${swatch.name}`}
                         aria-pressed={active}
-                        className={`h-14 rounded-lg border transition-transform cursor-pointer ${
+                        className={`flex min-h-16 items-center justify-center rounded-sm border-2 px-1.5 py-2 text-center transition-colors duration-150 cursor-pointer ${
                           active
-                            ? 'border-[#E69F00] scale-105 ring-2 ring-[#E69F00]/45'
-                            : 'border-white/25 hover:scale-105'
+                            ? 'border-[#E69F00] ring-1 ring-[#E69F00]/50'
+                            : 'border-white/30 hover:border-white/70'
                         }`}
-                        style={{backgroundColor: swatch.hex}}
-                      />
+                        style={{
+                          backgroundColor: swatch.hex,
+                          color: getContrastingTextColor(swatch.hex),
+                        }}
+                      >
+                        <span className="flex flex-col items-center gap-0.5 leading-tight">
+                          <span className="text-[9px] font-semibold uppercase tracking-wide">
+                            Use
+                          </span>
+                          <span className="text-[11px] font-bold">
+                            {swatch.name}
+                          </span>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
 
-                <div className="mt-6 bg-[#141820] border border-white/15 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="font-display text-lg font-semibold text-white">
-                      {selectedSwatch.name}{' '}
-                      <span className="font-mono text-xs text-[#E69F00] ml-1">
-                        {selectedSwatch.code}
-                      </span>
-                    </p>
-                    <p className="text-xs text-[#D4DFEF] mt-1">
-                      {selectedSwatch.sheen} · {selectedSwatch.coats}
-                    </p>
-                    <p className="text-xs text-[#B8C2D1] mt-1">
-                      {selectedSwatch.notes}
-                    </p>
-                  </div>
-
+                <div className="flex justify-end">
                   <Link
                     href={`/contact?note=${encodeURIComponent(
-                      `Preferred colour: ${selectedSwatch.name} (${selectedSwatch.code})`
+                      `Preferred colour: ${selectedSwatch.name}`
                     )}`}
-                    className="px-4 py-2.5 text-xs font-semibold bg-[#E69F00] text-[#141820] rounded-lg hover:bg-[#CF8F00] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                    className="px-4 py-2.5 text-xs font-semibold bg-[#E69F00] text-[#141820] rounded-md hover:bg-[#CF8F00] transition-colors whitespace-nowrap"
                   >
-                    Use Tone in Quote
+                    Use Colour in Quote
                   </Link>
                 </div>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Choose a colour"
+                className="hidden lg:grid lg:col-span-6 grid-cols-2 gap-3.5 content-start"
+              >
+                {ARCHITECTURAL_SWATCHES.map((swatch) => {
+                  const active = swatch.id === selectedSwatch.id;
+                  return (
+                    <button
+                      key={swatch.id}
+                      type="button"
+                      onClick={() => setSelectedSwatch(swatch)}
+                      aria-label={swatch.name}
+                      aria-pressed={active}
+                      className={`text-left rounded-md border p-3.5 transition-colors duration-150 cursor-pointer ${
+                        active
+                          ? 'border-[#E69F00] bg-[#0D1016]'
+                          : 'border-white/15 bg-[#1C2330] hover:border-white/35'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <div
+                          aria-hidden="true"
+                          className="w-10 h-10 rounded-sm border border-white/20 shrink-0"
+                          style={{backgroundColor: swatch.hex}}
+                        />
+                        <span className="font-display text-sm font-semibold text-white">
+                          {swatch.name}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
